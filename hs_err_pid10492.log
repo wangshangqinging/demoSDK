@@ -1,0 +1,237 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 134217728 bytes for G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3603), pid=10492, tid=16344
+#
+# JRE version:  (21.0.9+7) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (21.0.9+7-LTS-338, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -ea -Didea.test.cyclic.buffer.size=1048576 -javaagent:E:\ideanew\IntelliJ IDEA 2023.1.5\lib\idea_rt.jar=65497:E:\ideanew\IntelliJ IDEA 2023.1.5\bin -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 com.intellij.rt.junit.JUnitStarter -ideVersion5 -junit4 com.hanma.jingdong0313.OrderServiceTest,findListTest
+
+Host: Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz, 4 cores, 7G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+Time: Thu Dec  4 15:17:04 2025 elapsed time: 0.055459 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001e4b23a4080):  JavaThread "Unknown thread" [_thread_in_vm, id=16344, stack(0x0000001b77300000,0x0000001b77400000) (1024K)]
+
+Stack: [0x0000001b77300000,0x0000001b77400000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6cbf89]
+V  [jvm.dll+0x858421]
+V  [jvm.dll+0x85a94e]
+V  [jvm.dll+0x85b023]
+V  [jvm.dll+0x27ebc6]
+V  [jvm.dll+0x6c8705]
+V  [jvm.dll+0x6bd26a]
+V  [jvm.dll+0x354a0a]
+V  [jvm.dll+0x35c686]
+V  [jvm.dll+0x3af79e]
+V  [jvm.dll+0x3afa48]
+V  [jvm.dll+0x328d1c]
+V  [jvm.dll+0x32987b]
+V  [jvm.dll+0x821739]
+V  [jvm.dll+0x3bc481]
+V  [jvm.dll+0x80a9b8]
+V  [jvm.dll+0x45166e]
+V  [jvm.dll+0x453261]
+C  [jli.dll+0x52a3]
+C  [ucrtbase.dll+0x21bb2]
+C  [KERNEL32.DLL+0x17374]
+C  [ntdll.dll+0x4cc91]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffcbb46fc08, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x000001e4ce4d09e0 WorkerThread "GC Thread#0"                     [id=12348, stack(0x0000001b77400000,0x0000001b77500000) (1024K)]
+  0x000001e4b3e545e0 ConcurrentGCThread "G1 Main Marker"            [id=1784, stack(0x0000001b77500000,0x0000001b77600000) (1024K)]
+  0x000001e4b244a0e0 WorkerThread "G1 Conc#0"                       [id=4324, stack(0x0000001b77600000,0x0000001b77700000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffcbabdb4a7]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ffcbb4e0ef0] Heap_lock - owner thread: 0x000001e4b23a4080
+
+Heap address: 0x0000000081c00000, size: 2020 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 12 size 40 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x0000000081c00000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+
+[error occurred during error reporting (printing heap information), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffcbafc4ff9]
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.039 Loaded shared library E:\Java\jdk21\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff7a5090000 - 0x00007ff7a50a0000 	E:\Java\jdk21\bin\java.exe
+0x00007ffd48a70000 - 0x00007ffd48c68000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffd48290000 - 0x00007ffd48352000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffd466b0000 - 0x00007ffd469a6000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffd464a0000 - 0x00007ffd465a0000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffd25640000 - 0x00007ffd2565b000 	E:\Java\jdk21\bin\VCRUNTIME140.dll
+0x00007ffd25690000 - 0x00007ffd256a9000 	E:\Java\jdk21\bin\jli.dll
+0x00007ffd46fc0000 - 0x00007ffd47071000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffd47c90000 - 0x00007ffd47d2e000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffd47e00000 - 0x00007ffd47e9f000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffd487f0000 - 0x00007ffd48910000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffd46a60000 - 0x00007ffd46a87000 	C:\WINDOWS\System32\bcrypt.dll
+0x00007ffd485e0000 - 0x00007ffd48781000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffd46680000 - 0x00007ffd466a2000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffd35af0000 - 0x00007ffd35d8b000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256\COMCTL32.dll
+0x00007ffd48360000 - 0x00007ffd4838b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffd46300000 - 0x00007ffd46419000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffd46260000 - 0x00007ffd462fd000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffd3d3b0000 - 0x00007ffd3d3ba000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffd485a0000 - 0x00007ffd485cf000 	C:\WINDOWS\System32\IMM32.DLL
+0x000000005d6b0000 - 0x000000005d6bd000 	C:\Program Files (x86)\360\360Safe\safemon\SafeWrapper.dll
+0x00007ffd3cbc0000 - 0x00007ffd3ccc4000 	C:\Program Files (x86)\360\360Safe\safemon\libzdtp64.dll
+0x00007ffd474f0000 - 0x00007ffd47c60000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffd46b70000 - 0x00007ffd46bcb000 	C:\WINDOWS\System32\SHLWAPI.dll
+0x00007ffd2e580000 - 0x00007ffd2e58c000 	E:\Java\jdk21\bin\vcruntime140_1.dll
+0x00007ffd14550000 - 0x00007ffd145de000 	E:\Java\jdk21\bin\msvcp140.dll
+0x00007ffcba8a0000 - 0x00007ffcbb5bd000 	E:\Java\jdk21\bin\server\jvm.dll
+0x00007ffd47d30000 - 0x00007ffd47d9b000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffd45b90000 - 0x00007ffd45bdb000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffd363d0000 - 0x00007ffd363f7000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffd45b70000 - 0x00007ffd45b82000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffd44900000 - 0x00007ffd44912000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffd2d800000 - 0x00007ffd2d80a000 	E:\Java\jdk21\bin\jimage.dll
+0x00007ffd43e00000 - 0x00007ffd44001000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffd2c7e0000 - 0x00007ffd2c814000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffd465f0000 - 0x00007ffd46672000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffd42a30000 - 0x00007ffd42a3f000 	E:\Java\jdk21\bin\instrument.dll
+0x00007ffd255a0000 - 0x00007ffd255bf000 	E:\Java\jdk21\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;E:\Java\jdk21\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256;C:\Program Files (x86)\360\360Safe\safemon;E:\Java\jdk21\bin\server
+
+VM Arguments:
+jvm_args: -ea -Didea.test.cyclic.buffer.size=1048576 -javaagent:E:\ideanew\IntelliJ IDEA 2023.1.5\lib\idea_rt.jar=65497:E:\ideanew\IntelliJ IDEA 2023.1.5\bin -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 
+java_command: com.intellij.rt.junit.JUnitStarter -ideVersion5 -junit4 com.hanma.jingdong0313.OrderServiceTest,findListTest
+java_class_path (initial): E:\ideanew\IntelliJ IDEA 2023.1.5\lib\idea_rt.jar;E:\ideanew\IntelliJ IDEA 2023.1.5\plugins\junit\lib\junit5-rt.jar;E:\ideanew\IntelliJ IDEA 2023.1.5\plugins\junit\lib\junit-rt.jar;E:\汉码\仿京东\demoSDK\target\test-classes;E:\汉码\仿京东\demoSDK\target\classes;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-web\3.5.7\spring-boot-starter-web-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter\3.5.7\spring-boot-starter-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot\3.5.7\spring-boot-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-autoconfigure\3.5.7\spring-boot-autoconfigure-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-logging\3.5.7\spring-boot-starter-logging-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\ch\qos\logback\logback-classic\1.5.20\logback-classic-1.5.20.jar;E:\java\apache-maven-3.8.1\maven_repository\ch\qos\logback\logback-core\1.5.20\logback-core-1.5.20.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;E:\java\apache-maven-3.8.1\maven_repository\org\slf4j\jul-to-slf4j\2.0.17\jul-to-slf4j-2.0.17.jar;E:\java\apache-maven-3.8.1\maven_repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\yaml\snakeyaml\2.4\snakeyaml-2.4.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-json\3.5.7\spring-boot-starter-json-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\com\fasterxml\jackson\core\jackson-databind\2.19.2\jackson-databind-2.19.2.jar;E:\java\apache-maven-3.8.1\maven_repository\com\fasterxml\jackson\core\jackson-annotations\2.19.2\jackson-annotations-2.19.2.jar;E:\java\apache-maven-3.8.1\maven_repository\com\fasterxml\jackson\core\jackson-core\2.19.2\jackson-core-2.19.2.jar;E:\java\apache-maven-3.8.1\maven_repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.19.2\jackson-datatype-jdk8-2.19.2.jar;E:\java\apache-maven-3.8.1\maven_repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.19.2\jackson-datatype-jsr310-2.19.2.jar;E:\java\apache-maven-3.8.1\maven_repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.19.2\jackson-module-parameter-names-2.19.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-tomcat\3.5.7\spring-boot-starter-tomcat-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.48\tomcat-embed-core-10.1.48.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.48\tomcat-embed-el-10.1.48.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.48\tomcat-embed-websocket-10.1.48.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-web\6.2.12\spring-web-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-beans\6.2.12\spring-beans-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\io\micrometer\micrometer-observation\1.15.5\micrometer-observation-1.15.5.jar;E:\java\apache-maven-3.8.1\maven_repository\io\micrometer\micrometer-commons\1.15.5\micrometer-commons-1.15.5.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-webmvc\6.2.12\spring-webmvc-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-context\6.2.12\spring-context-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-expression\6.2.12\spring-expression-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-test\3.5.7\spring-boot-starter-test-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-test\3.5.7\spring-boot-test-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-test-autoconfigure\3.5.7\spring-boot-test-autoconfigure-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar;E:\java\apache-maven-3.8.1\maven_repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.4\jakarta.xml.bind-api-4.0.4.jar;E:\java\apache-maven-3.8.1\maven_repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;E:\java\apache-maven-3.8.1\maven_repository\net\minidev\json-smart\2.5.2\json-smart-2.5.2.jar;E:\java\apache-maven-3.8.1\maven_repository\net\minidev\accessors-smart\2.5.2\accessors-smart-2.5.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;E:\java\apache-maven-3.8.1\maven_repository\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;E:\java\apache-maven-3.8.1\maven_repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\junit\jupiter\junit-jupiter\5.12.2\junit-jupiter-5.12.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\junit\jupiter\junit-jupiter-api\5.12.2\junit-jupiter-api-5.12.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\junit\platform\junit-platform-commons\1.12.2\junit-platform-commons-1.12.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\junit\jupiter\junit-jupiter-params\5.12.2\junit-jupiter-params-5.12.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\junit\jupiter\junit-jupiter-engine\5.12.2\junit-jupiter-engine-5.12.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\junit\platform\junit-platform-engine\1.12.2\junit-platform-engine-1.12.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\mockito\mockito-core\5.17.0\mockito-core-5.17.0.jar;E:\java\apache-maven-3.8.1\maven_repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar;E:\java\apache-maven-3.8.1\maven_repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;E:\java\apache-maven-3.8.1\maven_repository\org\mockito\mockito-junit-jupiter\5.17.0\mockito-junit-jupiter-5.17.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;E:\java\apache-maven-3.8.1\maven_repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-core\6.2.12\spring-core-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-jcl\6.2.12\spring-jcl-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-test\6.2.12\spring-test-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\xmlunit\xmlunit-core\2.10.4\xmlunit-core-2.10.4.jar;E:\java\apache-maven-3.8.1\maven_repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar;E:\java\apache-maven-3.8.1\maven_repository\org\projectlombok\lombok\1.18.42\lombok-1.18.42.jar;E:\java\apache-maven-3.8.1\maven_repository\junit\junit\4.12\junit-4.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\hamcrest\hamcrest-core\3.0\hamcrest-core-3.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-aop\3.5.7\spring-boot-starter-aop-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-aop\6.2.12\spring-aop-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\aspectj\aspectjweaver\1.9.24\aspectjweaver-1.9.24.jar;E:\java\apache-maven-3.8.1\maven_repository\org\hibernate\hibernate-validator\5.3.5.Final\hibernate-validator-5.3.5.Final.jar;E:\java\apache-maven-3.8.1\maven_repository\javax\validation\validation-api\1.1.0.Final\validation-api-1.1.0.Final.jar;E:\java\apache-maven-3.8.1\maven_repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;E:\java\apache-maven-3.8.1\maven_repository\com\fasterxml\classmate\1.7.1\classmate-1.7.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-data-jpa\3.5.7\spring-boot-starter-data-jpa-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-jdbc\3.5.7\spring-boot-starter-jdbc-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\com\zaxxer\HikariCP\6.3.3\HikariCP-6.3.3.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-jdbc\6.2.12\spring-jdbc-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\hibernate\orm\hibernate-core\6.6.33.Final\hibernate-core-6.6.33.Final.jar;E:\java\apache-maven-3.8.1\maven_repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;E:\java\apache-maven-3.8.1\maven_repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\hibernate\common\hibernate-commons-annotations\7.0.3.Final\hibernate-commons-annotations-7.0.3.Final.jar;E:\java\apache-maven-3.8.1\maven_repository\io\smallrye\jandex\3.2.0\jandex-3.2.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\glassfish\jaxb\jaxb-runtime\4.0.6\jaxb-runtime-4.0.6.jar;E:\java\apache-maven-3.8.1\maven_repository\org\glassfish\jaxb\jaxb-core\4.0.6\jaxb-core-4.0.6.jar;E:\java\apache-maven-3.8.1\maven_repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;E:\java\apache-maven-3.8.1\maven_repository\org\glassfish\jaxb\txw2\4.0.6\txw2-4.0.6.jar;E:\java\apache-maven-3.8.1\maven_repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;E:\java\apache-maven-3.8.1\maven_repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\data\spring-data-jpa\3.5.5\spring-data-jpa-3.5.5.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\data\spring-data-commons\3.5.5\spring-data-commons-3.5.5.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-orm\6.2.12\spring-orm-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-tx\6.2.12\spring-tx-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-aspects\6.2.12\spring-aspects-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\com\alibaba\fastjson\2.0.6\fastjson-2.0.6.jar;E:\java\apache-maven-3.8.1\maven_repository\com\alibaba\fastjson2\fastjson2-extension\2.0.6\fastjson2-extension-2.0.6.jar;E:\java\apache-maven-3.8.1\maven_repository\com\alibaba\fastjson2\fastjson2\2.0.6\fastjson2-2.0.6.jar;E:\java\apache-maven-3.8.1\maven_repository\com\github\binarywang\weixin-java-open\4.7.0\weixin-java-open-4.7.0.jar;E:\java\apache-maven-3.8.1\maven_repository\com\github\binarywang\weixin-java-common\4.7.0\weixin-java-common-4.7.0.jar;E:\java\apache-maven-3.8.1\maven_repository\com\thoughtworks\xstream\xstream\1.4.21\xstream-1.4.21.jar;E:\java\apache-maven-3.8.1\maven_repository\io\github\x-stream\mxparser\1.2.2\mxparser-1.2.2.jar;E:\java\apache-maven-3.8.1\maven_repository\xmlpull\xmlpull\1.1.3.1\xmlpull-1.1.3.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;E:\java\apache-maven-3.8.1\maven_repository\org\slf4j\jcl-over-slf4j\2.0.17\jcl-over-slf4j-2.0.17.jar;E:\java\apache-maven-3.8.1\maven_repository\commons-codec\commons-codec\1.18.0\commons-codec-1.18.0.jar;E:\java\apache-maven-3.8.1\maven_repository\commons-io\commons-io\2.14.0\commons-io-2.14.0.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\guava\guava\32.1.2-jre\guava-32.1.2-jre.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;E:\java\apache-maven-3.8.1\maven_repository\org\checkerframework\checker-qual\3.33.0\checker-qual-3.33.0.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\j2objc\j2objc-annotations\2.8\j2objc-annotations-2.8.jar;E:\java\apache-maven-3.8.1\maven_repository\org\dom4j\dom4j\2.1.3\dom4j-2.1.3.jar;E:\java\apache-maven-3.8.1\maven_repository\com\github\binarywang\weixin-java-mp\4.7.0\weixin-java-mp-4.7.0.jar;E:\java\apache-maven-3.8.1\maven_repository\com\github\binarywang\weixin-java-miniapp\4.7.0\weixin-java-miniapp-4.7.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\boot\spring-boot-starter-freemarker\3.5.7\spring-boot-starter-freemarker-3.5.7.jar;E:\java\apache-maven-3.8.1\maven_repository\org\freemarker\freemarker\2.3.34\freemarker-2.3.34.jar;E:\java\apache-maven-3.8.1\maven_repository\org\springframework\spring-context-support\6.2.12\spring-context-support-6.2.12.jar;E:\java\apache-maven-3.8.1\maven_repository\com\github\binarywang\weixin-java-pay\4.7.0\weixin-java-pay-4.7.0.jar;E:\java\apache-maven-3.8.1\maven_repository\com\github\binarywang\qrcode-utils\1.3\qrcode-utils-1.3.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\zxing\core\3.5.0\core-3.5.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\jodd\jodd-util\6.1.0\jodd-util-6.1.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\apache\commons\commons-lang3\3.17.0\commons-lang3-3.17.0.jar;E:\java\apache-maven-3.8.1\maven_repository\org\bouncycastle\bcpkix-jdk18on\1.78.1\bcpkix-jdk18on-1.78.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\bouncycastle\bcprov-jdk18on\1.78.1\bcprov-jdk18on-1.78.1.jar;E:\java\apache-maven-3.8.1\maven_repository\org\bouncycastle\bcutil-jdk18on\1.78.1\bcutil-jdk18on-1.78.1.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\code\gson\gson\2.13.2\gson-2.13.2.jar;E:\java\apache-maven-3.8.1\maven_repository\com\google\errorprone\error_prone_annotations\2.41.0\error_prone_annotations-2.41.0.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 3                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 1                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 4                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 134217728                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 2118123520                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5832780                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122912730                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122912730                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2118123520                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Environment Variables:
+JAVA_HOME=E:\java\jdk1.8.0_311
+PATH=E:\java\jdk11.0.15\bin;C:\Program Files\Common Files\Oracle\Java\javapath;E:\java\apache-tomcat-9.0.111\bin;E:\java\apache-tomcat-9.0.111\lib;E:\java\apache-maven-3.8.1\bin;C:\Users\Administrator\AppData\Local\Android\Sdk\platform-tools;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Azure Data Studio\bin;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;E:\学;\JAVA大作业\XSHELL\;D:;windos matiab\runtime\win64;C:\Program Files\Git\cmd;E:\java\nodejs22.21.1\node_global\node_modules;E:\java\mysql8.0.44\bin;E:\java\mysql8.0.44\bin\bin;E:\weichat_tools\微信web开发者工具\dll;C:\Program Files\dotnet\;E:\java\nodejs22.21.1;;C:\Program Files\Docker\Docker\resources\bin;E:\produce price\SPB16.6\openaccess\bin\win32\opt;E:\produce price\SPB16.6\tools\capture;E:\produce price\SPB16.6\tools\pspice;E:\produce price\SPB16.6\tools\specctra\bin;E:\produce price\SPB16.6\tools\fet\bin;E:\produce price\SPB16.6\tools\libutil\bin;E:\produce price\SPB16.6\tools\bin;E:\produce price\SPB16.6\tools\pcb\bin;E:\python\python;C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Azure Data Studio\bin;E:\java\WebStorm 2022.1\bin;;E:\java\nodejs\node_global;D:\vscodedownload\vscode\Microsoft VS Code\bin;E:\java\nodejs22.21.1\node_global
+USERNAME=Administrator
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 142 Stepping 9, GenuineIntel
+TMP=C:\Users\ADMINI~1\AppData\Local\Temp
+TEMP=C:\Users\ADMINI~1\AppData\Local\Temp
+
+
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+OS uptime: 5 days 23:46 hours
+Hyper-V role detected
+
+CPU: total 4 (initial active 4) (2 cores per cpu, 2 threads per core) family 6 model 142 stepping 9 microcode 0xb4, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, hv, rdtscp, f16c
+Processor Information for all 4 processors :
+  Max Mhz: 2904, Current Mhz: 2703, Mhz Limit: 2700
+
+Memory: 4k page, system-wide physical 8072M (1016M free)
+TotalPageFile size 14216M (AvailPageFile size 29M)
+current process WorkingSet (physical memory assigned to process): 12M, peak: 12M
+current process commit charge ("private bytes"): 52M, peak: 180M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (21.0.9+7-LTS-338) for windows-amd64 JRE (21.0.9+7-LTS-338), built on 2025-09-26T06:33:49Z by "mach5run" with MS VC++ 17.6 (VS2022)
+
+END.

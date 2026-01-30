@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 必须和 ProductMapper 接口全类名一致 -->
+<mapper namespace="com.hanma.jingdong0313.mapper.ProductMapper">
+
+    <!-- 通用结果映射：匹配数据库字段和实体类属性（下划线转驼峰） -->
+    <resultMap id="BaseResultMap" type="com.hanma.jingdong0313.pojo.Product">
+        <!-- id 主键映射 -->
+        <id column="id" property="id"/>
+        <!-- 普通字段映射 -->
+        <result column="shop_id" property="shopId"/>
+        <result column="name" property="name"/>
+        <result column="sales" property="sales"/>
+        <result column="price" property="price"/>
+        <result column="old_price" property="oldPrice"/>
+        <result column="product_stock" property="productStock"/>
+        <result column="type" property="type"/>
+        <result column="img_url" property="imgUrl"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 示例1：自定义查询所有商品（可加条件，比如只查启用状态） -->
+    <select id="selectAllProduct" resultMap="BaseResultMap">
+        SELECT
+            id, shop_id, name, sales, price, old_price,
+            product_stock, type, img_url, status, create_time, update_time
+        FROM hanma_product
+        WHERE status = #{status}
+    </select>
+
+    <!-- 示例2：根据商品类型查询（演示多条件/参数） -->
+    <select id="selectProductByType" resultMap="BaseResultMap">
+        SELECT
+            id, shop_id, name, sales, price, old_price,
+            product_stock, type, img_url, status, create_time, update_time
+        FROM hanma_product
+        WHERE type = #{type}
+          AND status = #{status}
+          AND shop_id = #{shopId}
+    </select>
+
+    <!-- 示例3：更新商品库存（演示更新操作） -->
+    <update id="updateProductStock">
+        UPDATE hanma_product
+        SET product_stock = #{stock}, update_time = NOW()
+        WHERE id = #{productId}
+    </update>
+
+</mapper>

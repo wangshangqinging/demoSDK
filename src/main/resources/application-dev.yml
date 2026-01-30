@@ -1,0 +1,92 @@
+server:
+  servlet:
+    context-path: /jingdong
+    port: 8080
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/jingdong?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: 154685
+  jpa:
+    # 控制台打印 Hibernate 自动生成的 SQL 语句（开发阶段方便调试，生产环境建议关闭，避免日志冗余）；
+    show-sql: true
+    # Hibernate 自动建表 / 更新表结构的策略，这是最常用的配置
+    hibernate:
+      ddl-auto: update
+  freemarker:
+    #req访问request
+    request-context-attribute: req
+    #后缀名freemarker默认后缀为.ftl，当然也可以改成自己习惯的.html
+    suffix: .ftl
+    #设置响应的内容类型
+    content-type: text/html;charset=utf-8
+    #是否允许mvc使用freemarker
+    enabled: true
+    #是否开启template caching
+    cache: false
+    #设定模板的加载路径，多个以逗号分隔，默认: [“classpath:/templates/”]
+    template-loader-path: classpath:/templates/
+    #设定Template的编码
+    charset: UTF-8
+    #数字格式化，无小数点
+    settings:
+      number_format: '0.##'
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      #      password: 154685
+# 以下是所有环境共享的配置（如MyBatis-Plus基础规则、日志级别等）
+mybatis-plus:
+  # 1. 路径优化：支持扫描mapper目录下所有子目录的XML（适配后续扩展）
+  mapper-locations: classpath:mapper/*.xml
+  # 2. 补充核心配置：开启下划线转驼峰（你的实体类/数据库字段匹配必备）
+  configuration:
+    map-underscore-to-camel-case: true
+    # 3.打印日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志配置（开发环境默认开启，可在此统一定义）
+#logging:
+  #level:
+    # 3. 日志级别：trace会输出所有SQL细节，开发期推荐用debug（更简洁）
+    #com.hanma.jingdong0313.repository.mapper: debug
+    #com.hanma.jingdong0313.repository.mapper: trace
+
+
+
+#appid用自己的才有效（前面是自己的，后面其他的）；http://hanma.natapp1.cc
+wechat:
+  mpAppId: wx32b98899abc39751                         # wx9e9be5baf5e5fd7e            # wx32b98899abc39751
+  mpAppSecret: da9b44f3ecf3b7b9b76626fd0c4bc928                     # 388805bae62f51d0d7621f7c60743bbb       # da9b44f3ecf3b7b9b76626fd0c4bc928
+  mpUserInfoUrl:  http://hanma.natapp1.cc/jingdong/wechat/userInfo
+  mchId: 1572824121
+  mchkey: c56d0e9a7ccec67b4ea131655038d604
+  keyPath: D:/wxpay/WXCertUtil/cert/apiclient_cert.p12
+  notifyUrl:   http://hanma.natapp1.cc/jingdong/pay/notify
+  refundNotifyUrl: http://hanma.natapp1.cc/jingdong/pay/refund/notify
+  openAppId: wx0626ceb11755f952
+  openAppSecret: 2f57579f353115061444ac4599e20d18
+  openUserInfoUrl:  http://hanma.natapp1.cc/jingdong/wechat/qrUserInfo
+  baseUrl:  http://hanma.natapp1.cc
+
+#[微信网页授权] openid=oroeFwmBpIubCNdp39PslUAbxgoU
+#wechat:
+#  #  微信授权
+#  mpAppId: wx32b98899abc39751
+#  mpAppSecret: da9b44f3ecf3b7b9b76626fd0c4bc928
+#  mpUserInfoUrl: http://qiaomai.natapp4.cc/jingdong/wechat/userInfo
+#  mchId: 1572824121
+#
+#  #  微信支付
+#  mchKey: c56d0e9a7ccec67b4ea131655038d604
+#  keyPath: D:/wxpay/WXCertUtil/cert/apiclient_cert.p12
+#  notifyUrl: http://qiaomai.natapp4.cc/jingdong/pay/notify
+#
+#  #  微信登录
+#  openAppId: wx0626ceb11755f952
+#  openAppSecret: 2f57579f353115061444ac4599e20d18
+#  openUserInfoUrl: http://qiaomai.natapp4.cc/jingdong/wechat/qrUserInfo
+#  baseUrl: http://qiaomai.natapp4.cc
+

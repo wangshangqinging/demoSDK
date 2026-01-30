@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace必须和Mapper接口全类名一致 -->
+<mapper namespace="com.hanma.jingdong0313.mapper.ProductCategoryMapper">
+
+    <!-- 通用结果映射（可选，复用性高） -->
+    <resultMap id="BaseResultMap" type="com.hanma.jingdong0313.pojo.ProductCategory">
+        <id column="id" property="id"/>
+        <result column="shop_id" property="shopId"/>
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 新增：聚合DTO映射 -->
+    <resultMap id="CategoryProductResultMap" type="com.hanma.jingdong0313.pojo.dto.CategoryProductDTO">
+        <id column="c_id" property="id"/>
+        <result column="c_shop_id" property="shopId"/>
+        <result column="c_name" property="name"/>
+        <result column="c_type" property="type"/>
+        <result column="c_status" property="status"/>
+        <result column="c_create_time" property="createTime"/>
+        <result column="c_update_time" property="updateTime"/>
+
+        <collection property="productList" ofType="com.hanma.jingdong0313.pojo.Product">
+            <id column="p_id" property="id"/>
+            <result column="p_shop_id" property="shopId"/>
+            <result column="p_name" property="name"/>
+            <result column="p_sales" property="sales"/>
+            <result column="p_price" property="price"/>
+            <result column="p_old_price" property="oldPrice"/>
+            <result column="p_product_stock" property="productStock"/>
+            <result column="p_type" property="type"/>
+            <result column="p_img_url" property="imgUrl"/>
+            <result column="p_status" property="status"/>
+            <result column="p_create_time" property="createTime"/>
+            <result column="p_update_time" property="updateTime"/>
+        </collection>
+    </resultMap>
+
+    <!-- 新增：聚合功能1 SQL -->
+    <select id="selectAllCategoryWithProduct" resultMap="CategoryProductResultMap">
+        SELECT
+            c.id AS c_id,
+            c.shop_id AS c_shop_id,
+            c.name AS c_name,
+            c.type AS c_type,
+            c.status AS c_status,
+            c.create_time AS c_create_time,
+            c.update_time AS c_update_time,
+            p.id AS p_id,
+            p.shop_id AS p_shop_id,
+            p.name AS p_name,
+            p.sales AS p_sales,
+            p.price AS p_price,
+            p.old_price AS p_old_price,
+            p.product_stock AS p_product_stock,
+            p.type AS p_type,
+            p.img_url AS p_img_url,
+            p.status AS p_status,
+            p.create_time AS p_create_time,
+            p.update_time AS p_update_time
+        FROM hanma_product_category c
+                 LEFT JOIN hanma_product p ON c.type = p.type AND p.status = 1
+        WHERE c.status = 1
+        ORDER BY c.id ASC
+    </select>
+
+    <!-- 新增：聚合功能2 SQL -->
+    <select id="selectCategoryWithProductById" resultMap="CategoryProductResultMap">
+        SELECT
+            c.id AS c_id,
+            c.shop_id AS c_shop_id,
+            c.name AS c_name,
+            c.type AS c_type,
+            c.status AS c_status,
+            c.create_time AS c_create_time,
+            c.update_time AS c_update_time,
+            p.id AS p_id,
+            p.shop_id AS p_shop_id,
+            p.name AS p_name,
+            p.sales AS p_sales,
+            p.price AS p_price,
+            p.old_price AS p_old_price,
+            p.product_stock AS p_product_stock,
+            p.type AS p_type,
+            p.img_url AS p_img_url,
+            p.status AS p_status,
+            p.create_time AS p_create_time,
+            p.update_time AS p_update_time
+        FROM hanma_product_category c
+                 LEFT JOIN hanma_product p ON c.type = p.type AND p.status = 1
+        WHERE c.status = 1 AND c.id = #{categoryId}
+        ORDER BY c.id ASC
+    </select>
+
+
+
+    <!-- 自定义查询所有商品分类（也可用MP的list()，这里演示XML自定义） -->
+    <select id="selectAllCategory" resultMap="BaseResultMap">
+        SELECT id, shop_id, name, type, status, create_time, update_time
+        FROM hanma_product_category
+        WHERE status = #{status}  <!-- 可加条件，示例：只查启用的分类 -->
+    </select>
+
+</mapper>
